@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .body{
+            font-family:Arial, Helvetica, sans-serif;
+            background-color: #93b0dc;
+        }
+        .card{
+            width: 400px;
+            margin: 50px auto;
+            background:#ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px burlywood;
+            text-align: center;
+        }
+         .card img {
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 4px solid #667eea;
+            margin-bottom: 15px;
+         }
+         .name {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+         }
+         .info {
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .no-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="card">
+    <div>
+        {% if employee.photo %}
+        <img src="{{ employee.photo.url }}" width="200">
+        {% else %}
+        <p>No image</p>
+        {% endif %}
+        <div>
+            <p>{{employee.firstname}}{{employee.last_name}}</p>
+            <p>{{employee.designation}}</p>
+            <p>{{employee.email_address}}</p>
+            <p>{{employee.phone_number}}</p>
+        </div>
+    </div>
+    
+    
+</body>
+</html>
